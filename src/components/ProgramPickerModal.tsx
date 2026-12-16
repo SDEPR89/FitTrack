@@ -64,10 +64,10 @@ export const ProgramPickerModal: React.FC<ProgramPickerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center px-4 pb-4 sm:items-center">
-      <div className="w-full max-w-[480px] bg-[var(--custom-a0)] border border-white/10 rounded-3xl p-5 flex flex-col shadow-2xl transition-all">
+    <div className="fixed inset-0 z-50 bg-black/80 flex items-end justify-center px-4 pb-4 sm:items-center">
+      <div className="w-full max-w-[480px] bg-[var(--custom-a0)] border border-[var(--custom-a10)] rounded-3xl p-5 flex flex-col shadow-2xl transition-all">
         {/* Title Bar */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <div className="flex items-center justify-between border-b border-[var(--custom-a10)] pb-3 mb-4">
           <div className="flex flex-col">
             <h2 className="text-base font-bold text-[var(--custom-a30)]">
               Assign Routine to {dayName}
@@ -80,7 +80,7 @@ export const ProgramPickerModal: React.FC<ProgramPickerModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-2xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-white cursor-pointer"
+            className="w-9 h-9 rounded-2xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-[var(--custom-a30)] cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
@@ -135,9 +135,9 @@ export const ProgramPickerModal: React.FC<ProgramPickerModalProps> = ({
           <button
             type="button"
             onClick={() => handleSelect("")}
-            className="w-full min-h-[44px] px-4 rounded-2xl bg-black/20 hover:bg-black/40 border border-white/5 text-xs font-medium text-[var(--custom-a20)] hover:text-rose-400 transition-all flex items-center gap-2 cursor-pointer mt-1"
+            className="w-full min-h-[44px] px-4 rounded-2xl bg-[var(--custom-a10)]/50 hover:bg-[var(--custom-a10)] border border-[var(--custom-a10)] text-xs font-medium text-[var(--custom-a20)] hover:text-rose-700 transition-all flex items-center gap-2 cursor-pointer mt-1"
           >
-            <span className="material-symbols-outlined text-[16px] text-rose-400">
+            <span className="material-symbols-outlined text-[16px] text-rose-700">
               remove_circle_outline
             </span>
             <span>Clear routine assignment</span>
@@ -145,11 +145,11 @@ export const ProgramPickerModal: React.FC<ProgramPickerModalProps> = ({
         </div>
 
         {/* Modal Action Buttons */}
-        <div className="flex items-center gap-3 mt-5 pt-3 border-t border-white/10">
+        <div className="flex items-center gap-3 mt-5 pt-3 border-t border-[var(--custom-a10)]">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 h-11 rounded-2xl neu-outset text-xs font-semibold text-[var(--custom-a20)] hover:text-white transition-all cursor-pointer"
+            className="flex-1 h-11 rounded-2xl neu-outset text-xs font-semibold text-[var(--custom-a20)] hover:text-[var(--custom-a30)] transition-all cursor-pointer"
           >
             Cancel
           </button>

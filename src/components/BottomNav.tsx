@@ -12,14 +12,14 @@ export const BottomNav: React.FC = () => {
   const isExercisesActive = pathname.startsWith("/exercises");
 
   return (
-    <nav className="fixed bottom-0 w-full z-40 pb-safe bg-[var(--custom-a0)]/70 backdrop-blur-xl border-t border-white/10 shadow-lg">
-      <div className="h-16 max-w-[640px] mx-auto px-gutter flex items-center justify-around">
+    <nav className="fixed bottom-0 w-full z-40 pb-safe bg-[var(--custom-a0)] border-t border-[var(--custom-a10)] shadow-sm">
+      <div className="h-16 max-w-[640px] mx-auto px-4 flex items-center justify-around">
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl transition-all cursor-pointer ${
+          className={`flex flex-col items-center justify-center min-w-[76px] h-12 rounded-xl transition-colors cursor-pointer ${
             isScheduleActive
-              ? "text-[var(--custom-a40)] font-semibold"
-              : "text-[var(--custom-a20)]/70 hover:text-white"
+              ? "bg-[var(--custom-a10)] text-[var(--custom-a40)] font-semibold"
+              : "text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
           }`}
           aria-current={isScheduleActive ? "page" : undefined}
         >
@@ -34,10 +34,10 @@ export const BottomNav: React.FC = () => {
 
         <Link
           href="/programs"
-          className={`flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl transition-all cursor-pointer ${
+          className={`flex flex-col items-center justify-center min-w-[76px] h-12 rounded-xl transition-colors cursor-pointer ${
             isProgramActive
-              ? "text-[var(--custom-a40)] font-semibold"
-              : "text-[var(--custom-a20)]/70 hover:text-white"
+              ? "bg-[var(--custom-a10)] text-[var(--custom-a40)] font-semibold"
+              : "text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
           }`}
           aria-current={isProgramActive ? "page" : undefined}
         >
@@ -52,10 +52,10 @@ export const BottomNav: React.FC = () => {
 
         <Link
           href="/exercises"
-          className={`flex flex-col items-center justify-center min-w-[64px] h-12 rounded-xl transition-all cursor-pointer ${
+          className={`flex flex-col items-center justify-center min-w-[76px] h-12 rounded-xl transition-colors cursor-pointer ${
             isExercisesActive
-              ? "text-[var(--custom-a40)] font-semibold"
-              : "text-[var(--custom-a20)]/70 hover:text-white"
+              ? "bg-[var(--custom-a10)] text-[var(--custom-a40)] font-semibold"
+              : "text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
           }`}
           aria-current={isExercisesActive ? "page" : undefined}
         >

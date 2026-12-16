@@ -188,7 +188,7 @@ export default function WeeklySchedulePage() {
                         ? "glass-panel border-l-4 border-l-[var(--custom-a40)] shadow-md"
                         : hasProgram
                         ? "glass-panel"
-                        : "bg-[var(--custom-a10)]/40 border border-white/5 opacity-80"
+                        : "bg-[var(--custom-a10)]/40 border border-[var(--custom-a10)] opacity-80"
                     }`}
                   >
                     <div
@@ -245,7 +245,7 @@ export default function WeeklySchedulePage() {
                           <button
                             type="button"
                             aria-label={`Change ${dayItem.day} Program`}
-                            className="shrink-0 h-11 px-3 rounded-2xl neu-outset text-[var(--custom-a20)] hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="shrink-0 h-11 px-3 rounded-2xl neu-outset text-[var(--custom-a20)] hover:text-[var(--custom-a30)] transition-all flex items-center gap-1.5 cursor-pointer"
                             onClick={() => openPicker(dayItem.day, dayItem.program)}
                           >
                             <span className="material-symbols-outlined text-[18px]">

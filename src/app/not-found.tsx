@@ -43,7 +43,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/exercises"
-              className="w-full sm:flex-1 h-11 rounded-2xl neu-outset text-[var(--custom-a30)] hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:flex-1 h-11 rounded-2xl neu-outset text-[var(--custom-a30)] hover:text-[var(--custom-a30)] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">
                 fitness_center

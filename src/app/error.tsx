@@ -22,10 +22,10 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
         <div className="flex flex-col items-center justify-center w-full max-w-[520px] p-8 rounded-3xl glass-panel text-center gap-6 shadow-xl">
           {/* Badge & Icon */}
           <div className="flex flex-col items-center gap-3">
-            <span className="font-mono text-xs font-bold text-rose-400 uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30">
+            <span className="font-mono text-xs font-bold text-rose-700 uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30">
               Unexpected Error
             </span>
-            <div className="w-20 h-20 rounded-2xl neu-outset flex items-center justify-center text-rose-400">
+            <div className="w-20 h-20 rounded-2xl neu-outset flex items-center justify-center text-rose-700">
               <span className="material-symbols-outlined text-[36px]">
                 warning
               </span>
@@ -65,7 +65,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
             </button>
             <Link
               href="/"
-              className="w-full sm:flex-1 h-11 rounded-2xl neu-outset text-[var(--custom-a30)] hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full sm:flex-1 h-11 rounded-2xl neu-outset text-[var(--custom-a30)] hover:text-[var(--custom-a30)] font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">
                 calendar_today

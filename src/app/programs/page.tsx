@@ -220,7 +220,7 @@ export default function ProgramLibraryPage() {
                       disabled={deletingId === prog.id}
                       aria-label={`Delete ${prog.name}`}
                       onClick={(e) => handleDeleteProgram(e, prog)}
-                      className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-400 active:scale-90 transition-all cursor-pointer shrink-0 flex items-center justify-center disabled:opacity-60"
+                      className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-700 active:scale-90 transition-all cursor-pointer shrink-0 flex items-center justify-center disabled:opacity-60"
                     >
                       {deletingId === prog.id ? (
                         <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
@@ -230,7 +230,7 @@ export default function ProgramLibraryPage() {
                         </span>
                       )}
                     </button>
-                    <span className="material-symbols-outlined text-[var(--custom-a20)] group-hover:text-white text-[18px] transition-transform group-hover:translate-x-0.5">
+                    <span className="material-symbols-outlined text-[var(--custom-a20)] group-hover:text-[var(--custom-a30)] text-[18px] transition-transform group-hover:translate-x-0.5">
                       arrow_forward_ios
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export default function ProgramLibraryPage() {
               ))}
             </section>
           ) : (
-            <div className="flex flex-col items-center justify-center py-12 text-center rounded-2xl glass-panel border border-white/10">
+            <div className="flex flex-col items-center justify-center py-12 text-center rounded-2xl glass-panel border border-[var(--custom-a10)]">
               <span className="material-symbols-outlined text-[28px] text-[var(--custom-a20)] mb-1">
                 fitness_center
               </span>
@@ -253,7 +253,7 @@ export default function ProgramLibraryPage() {
 
           {/* Create New Program Card Form */}
           <section className="w-full rounded-3xl glass-panel p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--custom-a10)] pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-[var(--custom-a40)]/20 text-[var(--custom-a40)] flex items-center justify-center font-bold">
                   <span className="material-symbols-outlined text-[16px]">

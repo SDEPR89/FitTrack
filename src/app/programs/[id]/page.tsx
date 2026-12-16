@@ -532,7 +532,7 @@ export default function ProgramDetailPage({
           <div className="flex items-center justify-between">
             <Link
               href="/programs"
-              className="w-10 h-10 rounded-xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-white transition-all cursor-pointer"
+              className="w-10 h-10 rounded-xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-[var(--custom-a30)] transition-all cursor-pointer"
               aria-label="Back to programs"
             >
               <span className="material-symbols-outlined text-[18px]">
@@ -545,7 +545,7 @@ export default function ProgramDetailPage({
                 type="button"
                 disabled={isDeletingProgram}
                 onClick={handleDeleteProgram}
-                className="h-10 px-3 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-400 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="h-10 px-3 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-700 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 aria-label="Delete Program"
               >
                 {isDeletingProgram ? (
@@ -606,7 +606,7 @@ export default function ProgramDetailPage({
                   className="flex flex-col gap-4 p-5 rounded-3xl glass-panel"
                 >
                   {/* Exercise Header */}
-                  <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+                  <div className="flex items-start justify-between gap-3 border-b border-[var(--custom-a10)] pb-3">
                     <div className="flex flex-col gap-1 min-w-0 flex-1">
                       <h2 className="text-base font-bold leading-tight text-[var(--custom-a30)] break-words">
                         {exercise.name}
@@ -639,7 +639,7 @@ export default function ProgramDetailPage({
                         onClick={() =>
                           handleRemoveExerciseFromProgram(exercise.id)
                         }
-                        className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-400 transition-all flex items-center justify-center cursor-pointer shrink-0"
+                        className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-700 transition-all flex items-center justify-center cursor-pointer shrink-0"
                       >
                         <span className="material-symbols-outlined text-[16px]">
                           delete
@@ -699,16 +699,16 @@ export default function ProgramDetailPage({
 
         {/* Add Exercise Modal */}
         {isAddModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="w-full max-w-md bg-[var(--custom-a0)] border border-white/10 p-5 rounded-3xl flex flex-col gap-4 max-h-[80vh] shadow-xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+            <div className="w-full max-w-md bg-[var(--custom-a0)] border border-[var(--custom-a10)] p-5 rounded-3xl flex flex-col gap-4 max-h-[80vh] shadow-xl">
+              <div className="flex items-center justify-between border-b border-[var(--custom-a10)] pb-3">
                 <h3 className="text-base font-bold text-[var(--custom-a30)]">
                   Add Exercises to Program
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="w-8 h-8 rounded-xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-white transition-all cursor-pointer"
+                  className="w-8 h-8 rounded-xl neu-outset flex items-center justify-center text-[var(--custom-a20)] hover:text-[var(--custom-a30)] transition-all cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[16px]">
                     close
@@ -732,7 +732,7 @@ export default function ProgramDetailPage({
                     type="button"
                     aria-label="Clear exercise search"
                     onClick={() => setExerciseSearchQuery("")}
-                    className="absolute right-3.5 text-[var(--custom-a20)] hover:text-white"
+                    className="absolute right-3.5 text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
                   >
                     <span className="material-symbols-outlined text-[16px]">
                       close
@@ -800,11 +800,11 @@ export default function ProgramDetailPage({
                 )}
               </div>
 
-              <div className="flex items-center justify-end border-t border-white/10 pt-3">
+              <div className="flex items-center justify-end border-t border-[var(--custom-a10)] pt-3">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="h-11 px-4 rounded-2xl neu-outset text-xs font-semibold text-[var(--custom-a20)] hover:text-white transition-all cursor-pointer"
+                  className="h-11 px-4 rounded-2xl neu-outset text-xs font-semibold text-[var(--custom-a20)] hover:text-[var(--custom-a30)] transition-all cursor-pointer"
                 >
                   Done
                 </button>

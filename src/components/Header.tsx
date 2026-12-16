@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
 
   return (
     <>
-      <header className="fixed top-0 w-full z-40 pt-safe bg-[var(--custom-a0)]/80 backdrop-blur-xl border-b border-white/10 shadow-md">
+      <header className="fixed top-0 w-full z-40 pt-safe bg-[var(--custom-a0)] border-b border-[var(--custom-a10)] shadow-sm">
         <div className="h-16 px-4 flex items-center justify-between max-w-[840px] mx-auto">
           <Link href="/" className="flex items-center gap-3 group">
             <Image
@@ -73,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
           <button
             onClick={() => setShowModal(true)}
             title="Your workspace code — click to manage"
-            className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[var(--custom-a10)]/50 border border-white/10 hover:bg-[var(--custom-a10)]/70 transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[var(--custom-a10)]/50 border border-[var(--custom-a10)] hover:bg-[var(--custom-a10)]/70 transition-colors"
           >
             <span className="material-symbols-outlined text-[16px] text-[var(--custom-a20)]">
               key
@@ -88,11 +88,11 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
       {/* Workspace modal */}
       {showModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           onClick={() => setShowModal(false)}
         >
           <div
-            className="bg-[var(--custom-a0)] border border-white/10 rounded-3xl p-6 w-full max-w-xs shadow-2xl"
+            className="bg-[var(--custom-a0)] border border-[var(--custom-a10)] rounded-3xl p-6 w-full max-w-xs shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-base font-bold text-[var(--custom-a30)] mb-1">
@@ -129,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
               onChange={(e) => setInputCode(e.target.value.toUpperCase())}
               placeholder="e.g. ABCD1234"
               maxLength={12}
-              className="w-full bg-[var(--custom-a10)]/40 border border-white/10 rounded-2xl px-3 py-2 text-sm font-mono text-[var(--custom-a30)] placeholder:text-[var(--custom-a20)]/40 focus:outline-none focus:border-[var(--custom-a30)]/40 mb-2"
+              className="w-full bg-[var(--custom-a10)]/40 border border-[var(--custom-a10)] rounded-2xl px-3 py-2 text-sm font-mono text-[var(--custom-a30)] placeholder:text-[var(--custom-a20)]/40 focus:outline-none focus:border-[var(--custom-a30)]/40 mb-2"
             />
             {switchError && (
               <p className="text-xs text-red-400 mb-2">{switchError}</p>
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
             </div>
 
             {/* New workspace for friends */}
-            <div className="border-t border-white/10 pt-3">
+            <div className="border-t border-[var(--custom-a10)] pt-3">
               <p className="text-[10px] text-[var(--custom-a20)]/50 mb-2">
                 Want your own private space?
               </p>

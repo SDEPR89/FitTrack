@@ -71,7 +71,7 @@ export const SetRow = memo(({
         Set {set.setNumber}
       </span>
 
-      <div className="flex min-w-0 items-center gap-1 px-2 py-1 rounded-xl bg-black/40 border border-white/5">
+      <div className="flex min-w-0 items-center gap-1 px-2 py-1 rounded-xl bg-[var(--custom-a10)] border border-[var(--custom-a10)]">
         <span className="text-[10px] font-mono text-[var(--custom-a20)] font-semibold uppercase">
           kg
         </span>
@@ -91,7 +91,7 @@ export const SetRow = memo(({
         />
       </div>
 
-      <div className="flex min-w-0 items-center gap-1 px-2 py-1 rounded-xl bg-black/40 border border-white/5">
+      <div className="flex min-w-0 items-center gap-1 px-2 py-1 rounded-xl bg-[var(--custom-a10)] border border-[var(--custom-a10)]">
         <span className="text-[10px] font-mono text-[var(--custom-a20)] font-semibold uppercase">
           reps
         </span>
@@ -114,7 +114,7 @@ export const SetRow = memo(({
         type="button"
         aria-label={`Delete set ${set.setNumber}`}
         onClick={() => onDeleteSet(exerciseId, set.id)}
-        className="w-8 h-8 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-400 transition-all cursor-pointer flex items-center justify-center"
+        className="w-8 h-8 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-700 transition-all cursor-pointer flex items-center justify-center"
       >
         <span className="material-symbols-outlined text-[16px]">
           delete

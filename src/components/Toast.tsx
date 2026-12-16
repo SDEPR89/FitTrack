@@ -32,7 +32,7 @@ export const Toast: React.FC<ToastProps> = ({
   return (
     <div
       role="alert"
-      className={`w-full p-3.5 rounded-2xl border flex items-start gap-3 backdrop-blur-md transition-all duration-200 ${bgStyles}`}
+      className={`w-full p-3.5 rounded-2xl border flex items-start gap-3 transition-all duration-150 ${bgStyles}`}
     >
       <span className="material-symbols-outlined text-[20px] shrink-0 mt-0.5">
         {iconName}

@@ -223,7 +223,7 @@ export default function ExercisesPage() {
 
           {/* Add New Exercise Card Form */}
           <section className="w-full rounded-3xl glass-panel p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--custom-a10)] pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-[var(--custom-a40)]/20 text-[var(--custom-a40)] flex items-center justify-center font-bold">
                   <span className="material-symbols-outlined text-[16px]">
@@ -326,7 +326,7 @@ export default function ExercisesPage() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 text-[var(--custom-a20)] hover:text-white"
+                  className="absolute right-3.5 text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
                 >
                   <span className="material-symbols-outlined text-[16px]">
                     close
@@ -350,7 +350,7 @@ export default function ExercisesPage() {
                     className={`shrink-0 h-9 px-3.5 rounded-xl font-mono text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center ${
                       isActive
                         ? "neu-inset text-[var(--custom-a40)] border border-[var(--custom-a40)]/50 scale-105"
-                        : "neu-outset text-[var(--custom-a20)] hover:text-white"
+                        : "neu-outset text-[var(--custom-a20)] hover:text-[var(--custom-a30)]"
                     }`}
                   >
                     {cat.toUpperCase()}
@@ -400,7 +400,7 @@ export default function ExercisesPage() {
                     disabled={deletingId === exercise.id}
                     aria-label={`Delete ${exercise.name}`}
                     onClick={() => handleDeleteExercise(exercise)}
-                    className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-400 active:scale-90 transition-all cursor-pointer shrink-0 flex items-center justify-center disabled:opacity-60"
+                    className="w-9 h-9 rounded-xl neu-outset text-[var(--custom-a20)] hover:text-rose-700 active:scale-90 transition-all cursor-pointer shrink-0 flex items-center justify-center disabled:opacity-60"
                   >
                     {deletingId === exercise.id ? (
                       <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin"></span>
