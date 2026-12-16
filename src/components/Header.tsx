@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useWorkspace, wsHeader } from "@/src/hooks/useWorkspace";
 
 interface HeaderProps {
@@ -47,11 +48,14 @@ export const Header: React.FC<HeaderProps> = ({ title = "FitTrack" }) => {
       <header className="fixed top-0 w-full z-40 pt-safe bg-[var(--custom-a0)]/80 backdrop-blur-xl border-b border-white/10 shadow-md">
         <div className="h-16 px-4 flex items-center justify-between max-w-[840px] mx-auto">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--custom-a40)] text-[var(--custom-a0)] flex items-center justify-center shadow-sm group-hover:opacity-90 transition-opacity shrink-0">
-              <span className="material-symbols-outlined text-[22px]">
-                fitness_center
-              </span>
-            </div>
+            <Image
+              src="/icon.svg"
+              alt=""
+              width={40}
+              height={40}
+              unoptimized
+              className="shrink-0 rounded-2xl shadow-sm group-hover:opacity-90 transition-opacity"
+            />
             <div className="flex items-baseline gap-1.5">
               <span className="font-bold text-[var(--custom-a30)] text-lg tracking-tight">
                 FitTrack

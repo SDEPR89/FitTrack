@@ -1,8 +1,10 @@
-const CACHE_NAME = "fittrack-v1";
+const CACHE_NAME = "fittrack-v2";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
+  "/favicon.ico",
   "/icon.svg",
+  "/icon.png",
   "/icon-192.png",
   "/icon-512.png",
   "/apple-touch-icon.png"
