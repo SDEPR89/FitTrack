@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Header } from "../../components/Header";
-import { BottomNav } from "../../components/BottomNav";
 import { Toast } from "../../components/Toast";
 import { useWorkspace, wsHeader } from "../../hooks/useWorkspace";
 
@@ -348,7 +347,6 @@ export default function ProgramLibraryPage() {
           </section>
         </div>
       </main>
-      <BottomNav />
     </>
   );
 }

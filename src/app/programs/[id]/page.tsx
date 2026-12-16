@@ -4,7 +4,6 @@ import React, { useState, useEffect, use, useRef, useCallback, useMemo } from "r
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Header } from "../../../components/Header";
-import { BottomNav } from "../../../components/BottomNav";
 import { Toast } from "../../../components/Toast";
 import { SetRow } from "../../../components/SetRow";
 import { useWorkspace, wsHeader } from "../../../hooks/useWorkspace";
@@ -50,7 +49,7 @@ export default function ProgramDetailPage({
 }) {
   const resolvedParams = use(params);
   const programId = Number(resolvedParams.id);
-  const { id: workspaceId } = useWorkspace();
+  const { id: workspaceId, isLoading: workspaceLoading } = useWorkspace();
 
   const [program, setProgram] = useState<ProgramDetail | null>(null);
   const [exercises, setExercises] = useState<ExerciseData[]>([]);
@@ -69,19 +68,16 @@ export default function ProgramDetailPage({
   const [togglingExerciseIds, setTogglingExerciseIds] = useState<number[]>([]);
 
   useEffect(() => {
+    if (workspaceLoading) return;
     let isMounted = true;
 
     async function loadInitialData() {
       try {
         setLoading(true);
 
-        // Fetch program details AND available exercises in parallel
-        const [progRes, availRes] = await Promise.all([
-          fetch(`/api/programs/${programId}`, {
-            headers: wsHeader(workspaceId),
-          }),
-          fetch("/api/exercises")
-        ]);
+        const progRes = await fetch(`/api/programs/${programId}`, {
+          headers: wsHeader(workspaceId),
+        });
 
         if (progRes.ok) {
           const data = await progRes.json();
@@ -102,12 +98,6 @@ export default function ProgramDetailPage({
           }
         }
 
-        if (availRes.ok) {
-          const availData = await availRes.json();
-          if (isMounted && Array.isArray(availData)) {
-            setAvailableExercises(availData);
-          }
-        }
       } catch (err) {
         console.error("Error loading initial data:", err);
         if (isMounted) {
@@ -125,7 +115,7 @@ export default function ProgramDetailPage({
     return () => {
       isMounted = false;
     };
-  }, [programId, workspaceId]);
+  }, [programId, workspaceId, workspaceLoading]);
 
   const handleAddWorkoutSet = useCallback(async (exerciseId: number) => {
     try {
@@ -145,6 +135,7 @@ export default function ProgramDetailPage({
         headers: { "Content-Type": "application/json", ...wsHeader(workspaceId) },
         body: JSON.stringify({
           exerciseId,
+          programId,
           setNumber: nextSetNumber,
           weightKg: defaultWeight,
           reps: defaultReps,
@@ -387,8 +378,7 @@ export default function ProgramDetailPage({
     setIsAddModalOpen(true);
     setExerciseSearchQuery("");
 
-    // availableExercises are now pre-fetched in useEffect
-    // Only fetch if for some reason the list is empty
+    // Load the exercise catalog only when the user opens this modal.
     if (availableExercises.length === 0) {
       try {
         setLoadingAvailable(true);
@@ -823,7 +813,6 @@ export default function ProgramDetailPage({
           </div>
         )}
       </main>
-      <BottomNav />
     </>
   );
 }

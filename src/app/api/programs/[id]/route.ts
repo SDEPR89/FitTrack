@@ -14,11 +14,14 @@ export async function GET(
       ? Number(request.headers.get("x-workspace-id"))
       : null;
 
-    // 1. Fetch the program details
-    const programResult = await db
-      .select()
-      .from(programs)
-      .where(eq(programs.id, id));
+    // These reads are independent, so start them together.
+    const [programResult, programExs] = await Promise.all([
+      db.select().from(programs).where(eq(programs.id, id)),
+      db
+        .select({ exerciseId: programExercises.exerciseId })
+        .from(programExercises)
+        .where(eq(programExercises.programId, id)),
+    ]);
 
     const program = programResult[0];
     if (!program) {
@@ -28,14 +31,6 @@ export async function GET(
       );
     }
 
-    // 2. Fetch exercises associated with this program
-    const programExs = await db
-      .select({
-        exerciseId: programExercises.exerciseId,
-      })
-      .from(programExercises)
-      .where(eq(programExercises.programId, id));
-
     const exerciseIds = programExs.map((pe) => pe.exerciseId);
     if (exerciseIds.length === 0) {
       return NextResponse.json({
@@ -44,22 +39,25 @@ export async function GET(
       });
     }
 
-    // 3. Fetch exercise details
-    const exercisesList = await db
-      .select()
-      .from(exercises)
-      .where(inArray(exercises.id, exerciseIds));
-
-    // 4. Fetch all workout sets for these exercises
-    // Filter by workspaceId if provided
-    const allSets = await db
-      .select()
-      .from(workoutSets)
-      .where(
-        workspaceId
-          ? and(inArray(workoutSets.exerciseId, exerciseIds), eq(workoutSets.workspaceId, workspaceId))
-          : inArray(workoutSets.exerciseId, exerciseIds)
-      );
+    // Exercise details and workspace sets can also be fetched together.
+    const [exercisesList, allSets] = await Promise.all([
+      db.select().from(exercises).where(inArray(exercises.id, exerciseIds)),
+      db
+        .select()
+        .from(workoutSets)
+        .where(
+          workspaceId
+            ? and(
+                eq(workoutSets.programId, id),
+                inArray(workoutSets.exerciseId, exerciseIds),
+                eq(workoutSets.workspaceId, workspaceId)
+              )
+            : and(
+                eq(workoutSets.programId, id),
+                inArray(workoutSets.exerciseId, exerciseIds)
+              )
+        ),
+    ]);
 
     // 5. Assemble the nested structure
     const exercisesMap = new Map();

@@ -43,6 +43,13 @@
       "when": 1789537427490,
       "tag": "0005_fix: onDelete: cascade in programExercises",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797410904669,
+      "tag": "0006_isolate_workout_sets_by_program",
+      "breakpoints": true
     }
   ]
 }

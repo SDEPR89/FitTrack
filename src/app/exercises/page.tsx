@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Header } from "../../components/Header";
-import { BottomNav } from "../../components/BottomNav";
 import { Toast } from "../../components/Toast";
 
 interface ExerciseItem {
@@ -112,41 +111,8 @@ export default function ExercisesPage() {
   }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    const loadData = async () => {
-      try {
-        const res = await fetch("/api/exercises");
-        if (res.ok) {
-          const data = await res.json();
-          if (isMounted && Array.isArray(data)) {
-            setExercises(data);
-          }
-        } else {
-          const errData = await res.json().catch(() => ({}));
-          if (isMounted) {
-            setToastMsg(errData.error || "Failed to load exercise database");
-            setToastType("error");
-          }
-        }
-      } catch (err) {
-        console.error("Failed to fetch exercises from API:", err);
-        if (isMounted) {
-          setToastMsg("Network error loading exercise database");
-          setToastType("error");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadData();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    void fetchExercises();
+  }, [fetchExercises]);
 
   const handleAddExercise = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -464,7 +430,6 @@ export default function ExercisesPage() {
 
         </div>
       </main>
-      <BottomNav />
     </>
   );
 }

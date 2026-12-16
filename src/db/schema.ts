@@ -23,18 +23,6 @@ export const exercises = pgTable("exercises", {
   category: text("category").array().notNull(),
 });
 
-export const workoutSets = pgTable("workout_sets", {
-  id: serial("id").primaryKey(),
-  exerciseId: integer("exercise_id")
-    .notNull()
-    .references(() => exercises.id),
-  setNumber: integer("set_number"),
-  weightKg: numeric("weight_kg", { precision: 5, scale: 2 }),
-  reps: integer("reps"),
-  isChecked: boolean("is_checked").default(false),
-  workspaceId: integer("workspace_id").references(() => workspaces.id),
-});
-
 export const programTypes = pgTable("program_types", {
   id: serial("id").primaryKey(),
   name: varchar("name", { length: 50 }).notNull(),
@@ -46,6 +34,19 @@ export const programs = pgTable("programs", {
   programTypeId: integer("program_type_id")
     .notNull()
     .references(() => programTypes.id),
+  workspaceId: integer("workspace_id").references(() => workspaces.id),
+});
+
+export const workoutSets = pgTable("workout_sets", {
+  id: serial("id").primaryKey(),
+  exerciseId: integer("exercise_id")
+    .notNull()
+    .references(() => exercises.id),
+  programId: integer("program_id").references(() => programs.id, { onDelete: "cascade" }),
+  setNumber: integer("set_number"),
+  weightKg: numeric("weight_kg", { precision: 5, scale: 2 }),
+  reps: integer("reps"),
+  isChecked: boolean("is_checked").default(false),
   workspaceId: integer("workspace_id").references(() => workspaces.id),
 });
 
@@ -78,6 +79,10 @@ export const workoutSetsRelations = relations(workoutSets, ({ one }) => ({
     fields: [workoutSets.workspaceId],
     references: [workspaces.id],
   }),
+  program: one(programs, {
+    fields: [workoutSets.programId],
+    references: [programs.id],
+  }),
 }));
 
 export const programTypeRelations = relations(programTypes, ({ many }) => ({
@@ -94,6 +99,7 @@ export const programRelations = relations(programs, ({ one, many }) => ({
     references: [workspaces.id],
   }),
   programExercises: many(programExercises),
+  workoutSets: many(workoutSets),
 }));
 
 export const programExerciseRelations = relations(

@@ -1,5 +1,5 @@
 import { db } from "@/src/db";
-import { workoutSets } from "@/src/db/schema";
+import { programExercises, workoutSets } from "@/src/db/schema";
 import { NextResponse, NextRequest } from "next/server";
 import { eq, and, InferInsertModel } from "drizzle-orm";
 
@@ -30,21 +30,21 @@ export async function GET(request: NextRequest) {
     }
 
     const workspaceId = getWorkspaceId(request);
+    const programIdParam = request.nextUrl.searchParams.get("programId");
+    const programId = programIdParam === null ? NaN : Number(programIdParam);
+    if (!Number.isInteger(programId)) {
+      return NextResponse.json(
+        { error: "programId is required" },
+        { status: 400 }
+      );
+    }
 
-    const result = workspaceId !== null
-      ? await db
-          .select()
-          .from(workoutSets)
-          .where(
-            and(
-              eq(workoutSets.exerciseId, exerciseId),
-              eq(workoutSets.workspaceId, workspaceId)
-            )
-          )
-      : await db
-          .select()
-          .from(workoutSets)
-          .where(eq(workoutSets.exerciseId, exerciseId));
+    const filters = [
+      eq(workoutSets.exerciseId, exerciseId),
+      eq(workoutSets.programId, programId),
+    ];
+    if (workspaceId !== null) filters.push(eq(workoutSets.workspaceId, workspaceId));
+    const result = await db.select().from(workoutSets).where(and(...filters));
 
     return NextResponse.json(result);
   } catch {
@@ -67,11 +67,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { setNumber, exerciseId, weightKg, reps, isChecked } = body;
+    const { setNumber, exerciseId, programId, weightKg, reps, isChecked } = body;
 
-    if (!exerciseId) {
+    if (!Number.isInteger(Number(exerciseId)) || !Number.isInteger(Number(programId))) {
       return NextResponse.json(
-        { error: "exerciseId is required" },
+        { error: "exerciseId and programId are required" },
+        { status: 400 }
+      );
+    }
+
+    const programExercise = await db
+      .select({ id: programExercises.id })
+      .from(programExercises)
+      .where(
+        and(
+          eq(programExercises.programId, Number(programId)),
+          eq(programExercises.exerciseId, Number(exerciseId))
+        )
+      );
+    if (programExercise.length === 0) {
+      return NextResponse.json(
+        { error: "Exercise is not part of this program" },
         { status: 400 }
       );
     }
@@ -79,7 +95,8 @@ export async function POST(request: NextRequest) {
     const workspaceId = getWorkspaceId(request);
 
     const createData: InferInsertModel<typeof workoutSets> = {
-      exerciseId,
+      exerciseId: Number(exerciseId),
+      programId: Number(programId),
       workspaceId: workspaceId ?? null,
     };
     if (setNumber !== undefined) createData.setNumber = setNumber;
